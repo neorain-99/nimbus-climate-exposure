@@ -527,3 +527,4 @@ tr.flash td { animation: flash-row 2s ease-out both; }
 .card:has(.info-btn[aria-expanded="true"]), .block-head:has(.info-btn[aria-expanded="true"]), .view-head:has(.info-btn[aria-expanded="true"]) { position: relative; z-index: 60; }
 .pc-facts:has(.info-btn[aria-expanded="true"]) { position: relative; z-index: 5; }
 .pc-facts span.info-pop { color: #fff; font-size: 13px; }
+.note.plain { display: block; }
