@@ -527,3 +527,11 @@ tr.flash td { animation: flash-row 2s ease-out both; }
 .card:has(.info-btn[aria-expanded="true"]), .block-head:has(.info-btn[aria-expanded="true"]), .view-head:has(.info-btn[aria-expanded="true"]) { position: relative; z-index: 60; }
 .pc-facts:has(.info-btn[aria-expanded="true"]) { position: relative; z-index: 5; }
 .pc-facts span.info-pop { color: #fff; font-size: 13px; }
+
+/* Data / Estimate tags on the Overview cards */
+.tag.sm { padding: 3px 8px; font-size: 10.5px; gap: 5px; }
+.tag.sm::before { width: 5px; height: 5px; }
+.kpi .k-sub { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+.kpi .k-sub .tag { flex: none; }
+.h-tag { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 640px) { .kpi .k-sub { flex-direction: column; align-items: flex-start; gap: 6px; } }

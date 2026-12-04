@@ -216,14 +216,14 @@ function renderKpis(res, resT) {
   const topR = res.plants[topP.plant_id];
   const chain = sum(res, "chain");
   const heat = list.reduce((a, p) => a + (per === "today" ? HZ[p.plant_id].heat.days_ge_40.today : HZ[p.plant_id].heat.days_ge_40.y2040.median), 0) / list.length;
-  const k = (label, val, unit, sub, ik) => `<article class="card kpi"><div class="k-label">${label}${ik ? info(ik) : ""}</div><div class="k-val">${val}${unit ? `<small> ${unit}</small>` : ""}</div><div class="k-sub">${sub}</div></article>`;
+  const k = (label, val, unit, sub, ik, kind = "est") => `<article class="card kpi"><div class="k-label">${label}${ik ? info(ik) : ""}</div><div class="k-val">${val}${unit ? `<small> ${unit}</small>` : ""}</div><div class="k-sub"><span>${sub}</span><span class="tag ${kind} sm">${kind === "est" ? "Estimate" : "Data"}</span></div></article>`;
   $("kpis").innerHTML =
     k(`Revenue at risk, ${perLabel()}`, cr(tot), "/ yr", per === "today" ? "Expected loss in a typical year" : `<b>${ch >= 0 ? "+" : ""}${fmt(ch, 0)}%</b> on today`, "risk") +
     k("Share of FY26 revenue", pct(tot / rev * 100), "", `Across ${list.length} plants, ₹${fmt(rev)} Cr revenue`, "share") +
     k("Largest exposure", SHORT[topP.plant_id], "", `${cr(topR.total)} a year, mostly ${HZ_NAME[dominant(topR)].toLowerCase()}`, "largest") +
     (fType === "Grinding unit" || fType === "all"
       ? k("Via the clinker chain", cr(chain), "/ yr", "Lost when a supplying kiln stops", "chain")
-      : k("Hot days ≥40°C", fmt(heat, 0), "a year", "Average per plant", "heat"));
+      : k("Hot days ≥40°C", fmt(heat, 0), "a year", "Average per plant", "heat", "data"));
 }
 
 /* ---------- risk type distribution ---------- */
