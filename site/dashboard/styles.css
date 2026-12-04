@@ -162,7 +162,7 @@ h1 { font: 300 clamp(28px, 3vw, 38px)/1.1 var(--f-display); letter-spacing: -0.0
 .toptable tr { cursor: pointer; }
 .toptable tbody tr:hover td { background: var(--soft); }
 .r { text-align: right; }
-.toptable th.r { text-align: right; }
+.toptable th.r, .ptable th.r, .atable th.r, .breakdown th.r { text-align: right; }
 .toptable td.r b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .toptable td.r small { color: var(--ink-3); }
 
