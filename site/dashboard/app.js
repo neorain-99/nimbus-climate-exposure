@@ -291,7 +291,7 @@ function renderTop(res) {
   const rows = shown().map(p => ({ p, v: valueOf(res.plants[p.plant_id]) })).sort((a, b) => b.v - a.v).slice(0, 5);
   $("toptable").querySelector("tbody").innerHTML = rows.map(({ p, v }) => {
     const lv = riskPill(res.plants[p.plant_id].total / p.revenue_fy2025_26_inr_cr);
-    return `<tr data-id="${p.plant_id}" tabindex="0"><td>${SHORT[p.plant_id]}</td><td>${pill(lv)}</td><td class="r"><b>${fmt(v, 1)}</b><small> /yr</small></td></tr>`;
+    return `<tr data-id="${p.plant_id}" tabindex="0"><td>${SHORT[p.plant_id]}</td><td>${pill(lv)}</td><td class="r"><b>${fmt(v, 1)}</b></td></tr>`;
   }).join("");
   $("toptable").querySelectorAll("tbody tr").forEach(tr => {
     const go = () => { $("back-ov").hidden = false; select(tr.dataset.id, false); location.hash = "physical"; requestAnimationFrame(() => scrollTo({ top: 0, behavior: "auto" })); };
