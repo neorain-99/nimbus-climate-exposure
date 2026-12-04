@@ -107,7 +107,7 @@ h1 { font: 300 clamp(28px, 3vw, 38px)/1.1 var(--f-display); letter-spacing: -0.0
 .tag { display: inline-flex; align-items: center; gap: 6px; font: 500 12px/1 var(--f-ui); padding: 6px 11px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--ink-2); white-space: nowrap; vertical-align: middle; }
 .tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .tag.data::before { background: var(--green); }
-.tag.est::before { background: var(--orange); }
+.tag.est::before { background: var(--lv-mod); }
 .pill { display: inline-block; font: 500 12px/1 var(--f-ui); padding: 6px 11px; border-radius: 999px; white-space: nowrap; }
 .pill.low { background: var(--green-soft); color: #137a3a; }
 .pill.mod { background: #fcf3dd; color: #94640c; }
