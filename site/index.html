@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nimbus Climate Exposure</title>
+<meta name="description" content="Physical climate exposure of Nimbus Cement's nine plants, today and by 2040, in rupees.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="dashboard/styles.css?v=202612041830">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chain" viewBox="0 0 24 24"><path d="M5 7h5v5H5zM14 4h5v5h-5zM14 15h5v5h-5zM10 9.5h2a2 2 0 0 1 2 2v-5M12 11.5v6a1 1 0 0 0 1 1h1"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="17" cy="6" r="2.5"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="18" r="2.5"/><path d="m9.2 10.8 5.6-3.4M9.2 13.2l5.6 3.4"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4M5 19h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="i-heat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1-.6-8A5.5 5.5 0 0 1 17 7.5a3.8 3.8 0 0 1 .5 7.5H7Zm1 3-1 3m5-3-1 3m5-3-1 3"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></symbol>
+  <symbol id="i-cyclone" viewBox="0 0 24 24"><path d="M20 7c-4-2-12-2-14 3s4 7 7 5 1-6-3-4M4 17c4 2 12 2 14-3"/></symbol>
+</svg>
+
+<div class="window" id="top">
+  <header class="topbar">
+    <a class="brand" href="#overview"><span class="brand-word">nimbus<i></i></span><span class="brand-sub">Climate exposure</span></a>
+  </header>
+
+  <div class="viewbar">
+    <div class="seg" role="tablist" aria-label="Views">
+      <button type="button" role="tab" class="on" data-view="overview" aria-selected="true" aria-controls="view-overview">Overview</button>
+      <button type="button" role="tab" data-view="physical" aria-selected="false" aria-controls="view-physical">Physical risk</button>
+      <button type="button" role="tab" data-view="transition" aria-selected="false" aria-controls="view-transition">Transition risk</button>
+      <button type="button" role="tab" data-view="sources" aria-selected="false" aria-controls="view-sources">Sources</button>
+    </div>
+    <div class="seg seg-sm" role="group" aria-label="Period" id="period">
+      <button type="button" data-per="today" aria-pressed="false">Today</button>
+      <button type="button" class="on" data-per="y2040" aria-pressed="true">2040</button>
+    </div>
+    <select id="f-period" class="sr" tabindex="-1" aria-hidden="true"><option value="y2040">2040</option><option value="today">Today</option></select>
+  </div>
+
+  <main class="main">
+    <div class="notices" id="notices" aria-live="polite" hidden></div>
+    <!-- 1 · Overview -->
+    <section class="view" id="view-overview" role="tabpanel" aria-label="Overview">
+      <div class="hero">
+        <h1>Climate exposure, today and by 2040</h1>
+        <p id="sub" class="sub">Physical climate risk across Nimbus Cement's nine plants, in rupees, today and in 2040.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn ghost btn-sm" id="copy-sum"><svg><use href="#i-copy"/></svg><span>Copy summary</span></button>
+          <span class="muted small" id="copy-status" aria-live="polite"></span>
+        </div>
+        <textarea id="copy-fallback" class="copy-fallback" readonly hidden aria-label="Summary text to copy"></textarea>
+      </div>
+      <div class="kpis" id="kpis" aria-label="Headline figures"></div>
+      <div class="ov-grid">
+        <article class="card dist orange">
+          <div class="card-head"><span class="live"><i></i>Where the risk comes from</span></div>
+          <div class="dist-top">
+            <div>
+              <div class="dim-txt" id="dist-label">Revenue at risk per year, 2040</div>
+              <div class="big" id="dist-total">–</div>
+              <div class="dim-txt small" id="dist-sub"></div>
+            </div>
+            <div class="hz-stats" id="hz-stats"></div>
+          </div>
+          <div class="hist" id="hist" role="img"></div>
+        </article>
+        <article class="card top">
+          <div class="card-head"><div><h2>Top risk plants</h2></div><a href="#physical" class="link">See on the map</a></div>
+          <table class="toptable" id="toptable"><thead><tr><th scope="col">Plant</th><th scope="col"><span class="th-info">Level<span data-info="levels"></span></span></th><th scope="col" class="r">₹ Cr / yr</th></tr></thead><tbody></tbody></table>
+        </article>
+      </div>
+      <p class="note muted small"><span><span class="tag data">Data</span> measured, from a named source</span><span><span class="tag est">Estimate</span> uses the editable assumptions on <a href="#assumptions">Sources</a></span><span>2040 uses SSP5-8.5, a high-emissions pathway, as a prudent upper case.</span></p>
+    </section>
+
+    <!-- 2 · Physical risk -->
+    <section class="view" id="view-physical" role="tabpanel" aria-label="Physical risk" hidden>
+      <a href="#overview" class="back-link" id="back-ov" hidden><svg><use href="#i-arrow"/></svg>Back to overview</a>
+      <div class="view-head">
+        <div><h2 class="title">Physical risk</h2><p class="view-sub">Heat, heavy rain, water stress and cyclones at each of the nine plants.</p></div>
+        <div class="tools">
+          <label class="pill-select"><span class="sr">Plant type</span>
+            <select id="f-type"><option value="all">All plants</option><option value="Integrated">Kiln plants</option><option value="Grinding unit">Grinding units</option></select></label>
+          <label class="pill-select"><span class="sr">Hazard</span>
+            <select id="f-hz"><option value="all">All hazards</option><option value="heat">Extreme heat</option><option value="rain">Heavy rain</option><option value="water">Water stress</option><option value="cyclone">Cyclone</option></select></label>
+        </div>
+      </div>
+
+      <div class="row-map">
+        <article class="card map-card">
+          <div class="map-wrap">
+            <div id="map" class="map" role="img" aria-label="Map of central and southern India with Nimbus plants. Each circle is a plant, coloured by its main climate hazard and sized by revenue at risk."></div>
+            <div class="map-legend" id="map-legend"></div>
+            <div class="map-hint" id="map-hint">Select a circle to see that plant's breakdown</div>
+          </div>
+        </article>
+        <aside class="card plant-card" id="plant-card" aria-live="polite"></aside>
+      </div>
+
+      <div class="block" id="plants">
+        <div class="block-head"><div><h3 class="sub-title">All plants <span data-info="levels"></span></h3><p class="muted">Select a row for the full breakdown and its sources.</p></div></div>
+        <div class="card flush">
+          <div class="scroll-x">
+            <table class="ptable" id="ptable">
+              <thead><tr><th scope="col">Plant</th><th scope="col">Extreme heat</th><th scope="col">Heavy rain</th><th scope="col">Water stress</th><th scope="col">Cyclone</th><th scope="col">Clinker chain</th><th scope="col" class="r">Revenue at risk</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="detail"></div>
+      </div>
+
+      <div class="block" id="chain">
+        <div class="block-head"><div><h3 class="sub-title">Clinker chain</h3><p class="muted">Mundra, Paradip and Durgapur have no kiln. When Chittorgarh or Baloda Bazar stops, they run out of clinker once their stock is used up.</p></div></div>
+        <div class="card chain-card" id="chain-diagram"></div>
+      </div>
+
+      <div class="block">
+        <div class="block-head"><div><h3 class="sub-title" id="trend-title">Hot days ≥40°C</h3><p class="muted" id="trend-plant"></p></div></div>
+        <article class="card trend">
+          <div id="trend" class="trend-chart"></div>
+          <div class="trend-foot" id="trend-foot"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3 · Transition risk -->
+    <section class="view" id="view-transition" role="tabpanel" aria-label="Transition risk" hidden>
+      <div class="view-head"><div><h2 class="title">Transition risk</h2><p class="view-sub">The cost of the shift to a low-carbon economy. Not priced in v1.</p></div></div>
+
+      <article class="tr-hero">
+        <div class="tr-hero-text">
+          <p class="lead">Each kiln will get a carbon-intensity target: miss it and buy credits, beat it and sell them.</p>
+          <p class="tr-hero-sub">Targets were notified in October 2025, but there is no settled credit price to plan on yet. Until Nimbus shares its FY24 baselines, v1 shows where each kiln stands today.</p>
+        </div>
+        <div class="tr-stats" id="tr-stats"></div>
+      </article>
+
+      <div class="tr-grid">
+        <article class="card">
+          <div class="card-head"><div><h2>Emission intensity by kiln</h2></div><span class="tag data">Data</span></div>
+          <div id="tr-bars" class="tr-chart"></div>
+          <p class="muted small">Tonnes of CO₂ per tonne of cement, FY26. Dark teal kilns sit above the group figure, so they would likely need to buy credits. Scope 1 CO₂ divided by all the cement made from each kiln's clinker, including at the grinding units it supplies.</p>
+        </article>
+      </div>
+
+      <div class="steps-row">
+        <div class="step-card"><span>01</span><b>Each kiln's target</b><p>FY24 baseline and the notified intensity target for each year.</p></div>
+        <div class="step-card"><span>02</span><b>The gap in tonnes</b><p>Intensity minus target, times planned output.</p></div>
+        <div class="step-card"><span>03</span><b>The gap in rupees</b><p>Tonnes times a credit-price range, next to the physical-risk figure.</p></div>
+      </div>
+    </section>
+
+    <!-- 4 · Sources -->
+    <section class="view" id="view-sources" role="tabpanel" aria-label="Sources" hidden>
+      <div class="view-head"><div><h2 class="title">Sources</h2><p class="view-sub">Where each number comes from, and the assumptions behind the rupees.</p></div></div>
+      <div class="method-grid" id="method">
+        <div class="card"><div class="card-head"><h2>Where each number comes from</h2><span class="tag data">Data</span></div><dl class="sources" id="sources"></dl></div>
+        <div class="card next">
+          <div class="card-head"><h2>Not in v1</h2></div>
+          <ul class="cut-list" id="cut-list"></ul>
+          <p class="muted small docs">Documents: <a href="ticket.html">build ticket</a> · <a href="note.html">process note</a></p>
+        </div>
+      </div>
+
+      <div class="block" id="assumptions">
+        <div class="block-head">
+          <div><h3 class="sub-title">Assumptions</h3><p class="muted">Hazards come from data. Turning them into rupees needs these assumptions. Change any value and every figure updates. Replace them with Nimbus's own downtime and claims records before filing.</p></div>
+          <div class="actions"><span id="assume-status" class="muted small" aria-live="polite"></span><button type="button" class="btn ghost" id="reset">Reset to defaults</button></div>
+        </div>
+        <div class="card flush"><div class="scroll-x"><table class="atable" id="atable"><thead><tr><th scope="col">Assumption</th><th scope="col">Value</th><th scope="col">Why this default</th></tr></thead><tbody></tbody></table></div></div>
+      </div>
+      <p class="foot muted small">Prototype for discussion. Nimbus Cement and its plant data are fictional and come from the assessment file. Climate and hazard data are real and are named above. Map tiles © Esri.</p>
+    </section>
+  </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="model.js?v=202612041830"></script>
+<script src="dashboard/app.js?v=202612041830"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Nimbus v1 Build Ticket</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root { --ink:#1e2b56; --ink-2:#3a4660; --rule:#e3e7ed; --accent:#0f766e; --navy:#1e2b56; --bg:#ffffff; --paper:#f4f6f9; }
+* { box-sizing: border-box; }
+body { margin:0; background: var(--paper); color: var(--ink); font: 8.8pt/1.36 "Albert Sans", "Helvetica Neue", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.page { width: 210mm; min-height: 297mm; margin: 16px auto; background: var(--bg); padding: 12mm 13mm; box-shadow: 0 1px 2px rgba(17,24,39,.05), 0 8px 24px rgba(17,24,39,.06); border-radius: 6px; }
+@media (max-width: 820px) { .page { width: auto; min-height: 0; margin: 0; padding: 20px max(16px, env(safe-area-inset-left, 0px)); box-shadow: none; border-radius: 0; } body { font-size: 15px; } }
+h1 { font: 600 16pt/1.2 "Albert Sans", sans-serif; letter-spacing: -0.02em; margin: 0 0 7px; padding-bottom: 7px; border-bottom: 2px solid var(--accent); }
+h2 { font: 600 9.8pt "Albert Sans", sans-serif; letter-spacing: -0.01em; color: var(--navy); margin: 10px 0 3px; }
+h1 + h2 { margin-top: 4px; }
+.note { line-height: 1.38; } .ticket { font-size: 8.5pt; line-height: 1.3; } .note li { margin-bottom: 3px; } .note h2 { margin-top: 11px; }
+p { margin: 0 0 6px; }
+strong { font-weight: 600; }
+ul, ol { margin: 0 0 6px; padding-left: 16px; }
+li { margin: 0 0 2px; }
+li::marker { color: var(--accent); }
+table { border-collapse: collapse; width: 100%; margin: 4px 0 7px; font-size: 8.4pt; }
+th, td { border-bottom: 1px solid var(--rule); padding: 3px 6px; text-align: left; vertical-align: top; }
+th { background: var(--paper); font-weight: 600; color: var(--navy); }
+code { font: 7.6pt "JetBrains Mono", ui-monospace, monospace; background: var(--paper); padding: 0 2px; border-radius: 3px; overflow-wrap: anywhere; }
+a { color: var(--navy); }
+.cols { column-count: 2; column-gap: 7mm; }
+.cols h2 { break-after: avoid; }
+.cols ul, .cols p { break-inside: auto; }
+@media (max-width: 820px) { .cols { column-count: 1; } }
+.back { font-size: 10pt; margin: 0 auto; width: 210mm; padding-top: 14px; }
+.back a { text-decoration: none; color: var(--accent); }
+@media (max-width: 820px) { .back { width: auto; padding: 12px 16px 0; } table { display: block; overflow-x: auto; } }
+@media print { body { background: #fff; } .page { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; } .back { display: none; } @page { size: A4; margin: 11mm 12mm; } }
+</style></head><body><div class="back"><a href="./">← Back to the prototype</a></div><article class="page ticket"><h1>TICKET · Build v1: Physical climate exposure for Nimbus Cement</h1>
+<p><strong>Prototype</strong> https://nimbus-climate-exposure.vercel.app. <code>/model.js</code> there holds every formula, the hazard level rules and the <code>ASSUMPTIONS</code> defaults; <code>/data/hazards.json</code> is the expected pipeline output. <strong>Input:</strong> <code>nimbus_cement_plants.csv</code>: <code>plant_type</code>, <code>revenue_fy2025_26_inr_cr</code>, <code>asset_value_inr_cr</code> (gross block), <code>water_source</code>, coordinates. Clinker supply is only in <code>notes</code> (P01 feeds P07; P06 feeds P08, P09): add a <code>clinker_from</code> column.</p>
+<p><strong>Goal.</strong> Meera Iyer (Head of Sustainability) must answer the board, auditor and investors: <em>“What is our business exposure to climate events today and by 2040?”</em> v1 gives the answer for <strong>physical risk</strong> at the 9 plants as <strong>₹ revenue at risk per year</strong> and <strong>₹ expected asset damage per year</strong>. <strong>Out of scope:</strong> transition risk (the next ticket), several scenarios, year-by-year paths, logins and plant-file uploads.</p>
+<h2>1. Data pipeline (Python batch job writing <code>hazards.json</code>; never call these APIs on page load)</h2>
+<table><thead><tr><th>Hazard</th><th>Source</th><th>Rule</th></tr></thead><tbody><tr><td>Heat, rain today</td><td>NASA POWER daily point API, <code>T2M_MAX</code> and <code>PRECTOTCORR</code>, 2010–24</td><td>Days a year with Tmax ≥40°C and ≥45°C, and with ≥64.5 mm of rain (IMD “heavy”). Mean wettest day.</td></tr><tr><td>Heat, rain 2040</td><td>Open-Meteo Climate API, 2010–24 vs 2033–47, models EC_Earth3P_HR, MPI_ESM1_2_XR, MRI_AGCM3_2_S, CMCC_CM2_VHR4</td><td><strong>Delta method:</strong> add each model's monthly change in Tmax to the observed days, and scale rain by each model's wettest-day ratio. Keep median, min and max. <strong>Never use raw model values</strong>: models differ by up to 6°C on one day.</td></tr><tr><td>Water stress</td><td>WRI Aqueduct 3.0 <code>bws_raw</code>, via Resource Watch Carto SQL point-in-polygon</td><td>2040 = baseline × Aqueduct 2.1 business-as-usual, SSP2 RCP8.5 (<code>ws4028tr</code> / <code>wsbs00tr</code>), binned at 10/20/40/80%.</td></tr><tr><td>Cyclone</td><td>NOAA IBTrACS v04r01, North Indian basin, 1981–2024</td><td>Tracks within 100 km, peak wind inside it. ≥34 kt cyclonic, ≥64 kt very severe. ÷ 44 years.</td></tr></tbody></table>
+<p>Cache raw responses; store source and retrieval date with every value. Space Open-Meteo calls ~70 s apart (free tier).</p>
+<h2>2. Calculation (client-side, so changed assumptions recalculate live)</h2>
+<p>Every assumption given in % is divided by 100. <code>d</code> = FY26 revenue / <code>opDays</code>. Per plant, per year:</p>
+<ul><li><strong>Heat ₹</strong> = <code>d × (D40×heat40 + D45×heat45)</code>; D40, D45 = days ≥40°C, ≥45°C.</li><li><strong>Rain days</strong> = heavy-rain days × <code>rainKiln</code> (<code>rainGU</code> for a grinding unit).</li><li><strong>Water days</strong> = days for the Aqueduct category (<code>wLow</code> up to Low to medium, then <code>wMed</code>, <code>wHigh</code>, <code>wExt</code>) × source factor (<code>wDesal</code> if desalinated, <code>wReservoir</code> if reservoir, else 1) × <code>wGU</code> for a grinding unit.</li><li><strong>Cyclone days</strong> = <code>Pcs×csDays + Psev×m×(sevDays−csDays)</code>. Pcs and Psev are the yearly odds of a ≥34 kt and a ≥64 kt storm; <code>m</code> = <code>sev2040</code> for 2040, 1 for today. <strong>Damage ₹</strong> = <code>Psev×m×sevDamage×gross block</code>.</li><li>Rain, water and cyclone ₹ = days × <code>d</code>. <strong>Chain ₹</strong> (grinding unit only) = its kiln's rain + water + cyclone days × <code>d</code> of the grinding unit × <code>pass</code>.</li><li><strong>Total</strong> = heat + rain + water + cyclone + chain. <strong>2040 range:</strong> run the whole model on the model minimum, median and maximum. <strong>Level:</strong> total ÷ plant revenue: Low under 2.5%, Moderate from 2.5%, High from 5% (a common materiality threshold). <strong>Primary risk</strong> = largest hazard ₹. <strong>Stable</strong> = 2040 within 2% of today.</li></ul>
+<div class="cols">
+<h2>3. Screens</h2>
+<p>The prototype is the layout spec: four views with their own links (<code>#overview</code>, <code>#physical</code>, <code>#transition</code>, <code>#sources</code>); a Today/2040 toggle on the first two. <strong>Must have:</strong> a one-sentence answer on Overview; the top 5 plants by total ₹; a drill-down from each plant to its sources; plant-type and hazard filters on Physical risk only; a hot-days chart (days ≥40°C a year, observed and model median); a <strong>Data</strong> or <strong>Estimate</strong> tag on every number; (i) notes linking headline figures to sources; a banner when filters or edits change the figures; assumptions saved per browser, with a reset; <strong>Copy summary</strong> as plain text. Transition risk shows each kiln's FY26 intensity and no ₹.</p>
+<h2>Acceptance criteria</h2>
+<p>The pipeline matches <code>hazards.json</code> to within 1% for every plant. With default assumptions the totals match the prototype: ₹158 Cr today and ₹170 Cr in 2040 (range ₹157 to ₹200 Cr). Every ₹ figure updates within 200 ms of an assumption changing. No ₹ figure without an Estimate tag; no hazard value without a source. The 2040 headline shows the model range. Filtered or edited figures always show the banner. Every view opens from its link. Works at 375 px and by keyboard.</p>
+<h2>Build order</h2>
+<p>(1) Pipeline, checked against <code>hazards.json</code>. (2) Calculation module, unit-tested against the totals above, chain included. (3) View toggle and Overview. (4) Plant table and drill-down. (5) Sources with assumptions. (6) Transition view. (7) Map last: the table carries the same information.</p>
+<h2>Edge cases</h2>
+<ul><li><strong>No data:</strong> Aqueduct <code>-9999</code> (Mundra drought) shows “No data”, never a number. NASA POWER <code>-999</code>: drop that day.</li><li><strong>Coastal plants</strong> outside every basin polygon: snap to the nearest within 5 km, else show “No data” and say why in the drill-down.</li><li><strong>Gridded rain</strong> (0.5°) understates local extremes: label the counts conservative.</li><li><strong>Mundra's desalinated water</strong> still needs power, so <code>wDesal</code> stays above 0.</li><li><strong>Clinker:</strong> <code>clinker_from</code> must allow two kilns per grinding unit.</li><li><strong>Inputs:</strong> reject operating days outside 1 to 366 and any % above 100.</li></ul>
+<h2>Open questions (none blocks v1; each answer only changes a default)</h2>
+<p>(1) Pay for a commercial feed with 7+ models? (2) Can Nimbus share downtime, water and insurance-claim logs? (3) Does the auditor want SSP2-4.5 too? (4) Hold revenue at FY26 or grow it? (5) Is about 10 days of clinker stock right?</p>
+</div></article></body></html>

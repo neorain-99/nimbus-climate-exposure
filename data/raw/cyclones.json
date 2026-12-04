@@ -1,0 +1,182 @@
+{
+ "P01": {
+  "years": 44,
+  "cyclonic_storms_within_100km": 0,
+  "severe_within_100km": 0,
+  "annual_prob_cs": 0.0,
+  "annual_prob_severe": 0.0,
+  "notable": []
+ },
+ "P02": {
+  "years": 44,
+  "cyclonic_storms_within_100km": 0,
+  "severe_within_100km": 0,
+  "annual_prob_cs": 0.0,
+  "annual_prob_severe": 0.0,
+  "notable": []
+ },
+ "P03": {
+  "years": 44,
+  "cyclonic_storms_within_100km": 1,
+  "severe_within_100km": 0,
+  "annual_prob_cs": 0.023,
+  "annual_prob_severe": 0.0,
+  "notable": [
+   {
+    "name": "UNNAMED",
+    "year": 1990,
+    "min_km": 46,
+    "max_wind_kt_within_100km": 40.0
+   }
+  ]
+ },
+ "P04": {
+  "years": 44,
+  "cyclonic_storms_within_100km": 2,
+  "severe_within_100km": 2,
+  "annual_prob_cs": 0.045,
+  "annual_prob_severe": 0.045,
+  "notable": [
+   {
+    "name": "UNNAMED",
+    "year": 1990,
+    "min_km": 57,
+    "max_wind_kt_within_100km": 65.0
+   },
+   {
+    "name": "UNNAMED",
+    "year": 1996,
+    "min_km": 50,
+    "max_wind_kt_within_100km": 65.0
+   }
+  ]
+ },
+ "P05": {
+  "years": 44,
+  "cyclonic_storms_within_100km": 7,
+  "severe_within_100km": 3,
+  "annual_prob_cs": 0.159,
+  "annual_prob_severe": 0.068,
+  "notable": [
+   {
+    "name": "UNNAMED",
+    "year": 1993,
+    "min_km": 38,
+    "max_wind_kt_within_100km": 90.0
+   },
+   {
+    "name": "UNNAMED",
+    "year": 1984,
+    "min_km": 47,
+    "max_wind_kt_within_100km": 70.0
+   },
+   {
+    "name": "GAJA",
+    "year": 2018,
+    "min_km": 71,
+    "max_wind_kt_within_100km": 70.0
+   },
+   {
+    "name": "UNNAMED",
+    "year": 2000,
+    "min_km": 38,
+    "max_wind_kt_within_100km": 60.0
+   }
+  ]
+ },
+ "P06": {
+  "years": 44,
+  "cyclonic_storms_within_100km": 0,
+  "severe_within_100km": 0,
+  "annual_prob_cs": 0.0,
+  "annual_prob_severe": 0.0,
+  "notable": []
+ },
+ "P07": {
+  "years": 44,
+  "cyclonic_storms_within_100km": 4,
+  "severe_within_100km": 1,
+  "annual_prob_cs": 0.091,
+  "annual_prob_severe": 0.023,
+  "notable": [
+   {
+    "name": "UNNAMED",
+    "year": 1998,
+    "min_km": 27,
+    "max_wind_kt_within_100km": 93.0
+   },
+   {
+    "name": "BIPARJOY",
+    "year": 2023,
+    "min_km": 81,
+    "max_wind_kt_within_100km": 50.0
+   },
+   {
+    "name": "UNNAMED",
+    "year": 1981,
+    "min_km": 47,
+    "max_wind_kt_within_100km": 40.0
+   },
+   {
+    "name": "ASNA",
+    "year": 2024,
+    "min_km": 91,
+    "max_wind_kt_within_100km": 35.0
+   }
+  ]
+ },
+ "P08": {
+  "years": 44,
+  "cyclonic_storms_within_100km": 16,
+  "severe_within_100km": 3,
+  "annual_prob_cs": 0.364,
+  "annual_prob_severe": 0.068,
+  "notable": [
+   {
+    "name": "UNNAMED",
+    "year": 1999,
+    "min_km": 45,
+    "max_wind_kt_within_100km": 140.0
+   },
+   {
+    "name": "UNNAMED",
+    "year": 1982,
+    "min_km": 9,
+    "max_wind_kt_within_100km": 90.0
+   },
+   {
+    "name": "FANI",
+    "year": 2019,
+    "min_km": 68,
+    "max_wind_kt_within_100km": 85.0
+   },
+   {
+    "name": "DANA",
+    "year": 2024,
+    "min_km": 55,
+    "max_wind_kt_within_100km": 60.0
+   }
+  ]
+ },
+ "P09": {
+  "years": 44,
+  "cyclonic_storms_within_100km": 2,
+  "severe_within_100km": 0,
+  "annual_prob_cs": 0.045,
+  "annual_prob_severe": 0.0,
+  "notable": [
+   {
+    "name": "UNNAMED",
+    "year": 1989,
+    "min_km": 54,
+    "max_wind_kt_within_100km": 55.0
+   },
+   {
+    "name": "AILA",
+    "year": 2009,
+    "min_km": 94,
+    "max_wind_kt_within_100km": 45.0
+   }
+  ]
+ }
+}

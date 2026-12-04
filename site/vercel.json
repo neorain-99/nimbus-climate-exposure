@@ -1,0 +1,13 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/dashboard", "destination": "/", "permanent": false },
+    { "source": "/v2", "destination": "/", "permanent": false },
+    { "source": "/v3", "destination": "/", "permanent": false },
+    { "source": "/report", "destination": "/", "permanent": false },
+    { "source": "/report/(.*)", "destination": "/", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/data/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }] }
+  ]
+}

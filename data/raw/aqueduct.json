@@ -1,0 +1,263 @@
+{
+ "P01": {
+  "baseline_aq30": {
+   "name_1": "Rajasthan",
+   "bws_raw": 1.90747531325419,
+   "bws_cat": 4,
+   "bws_label": "Extremely High (>80%)",
+   "gtd_raw": -1.03555,
+   "gtd_label": "Insignificant Trend",
+   "drr_raw": 4.1986841967317,
+   "drr_label": "High (0.8-1.0)",
+   "rfr_raw": 0.00198043286481,
+   "rfr_label": "Low - Medium (1 in 1,000 to 2 in 1,000)",
+   "cfr_raw": 0,
+   "cfr_label": "Low (0 to 9 in 1,000,000)",
+   "sev_label": "High (1.00-1.33)",
+   "iav_label": "Medium - High (0.50-0.75)"
+  },
+  "projection_aq21": {
+   "basinid": 6672,
+   "wsbs00tr": 1.55343720838,
+   "ws2028tr": 1.7211393157,
+   "ws3028tr": 1.75153030455,
+   "ws4028tr": 1.53131417345,
+   "ws4038tr": 1.52158152222,
+   "ws4024tr": 1.79473644355,
+   "ws4028tl": "Extremely high (>80%)",
+   "ws4038tl": "Extremely high (>80%)"
+  }
+ },
+ "P02": {
+  "baseline_aq30": {
+   "name_1": "Madhya Pradesh",
+   "bws_raw": 1.18187752422149,
+   "bws_cat": 4,
+   "bws_label": "Extremely High (>80%)",
+   "gtd_raw": -1.6307,
+   "gtd_label": "Insignificant Trend",
+   "drr_raw": 3.57738151867752,
+   "drr_label": "Medium - High (0.6-0.8)",
+   "rfr_raw": 0.00336180208362,
+   "rfr_label": "Medium - High (2 in 1,000 to 6 in 1,000)",
+   "cfr_raw": 0,
+   "cfr_label": "Low (0 to 9 in 1,000,000)",
+   "sev_label": "Medium - High (0.66-1.00)",
+   "iav_label": "Low - Medium (0.25-0.50)"
+  },
+  "projection_aq21": {
+   "basinid": 6220,
+   "wsbs00tr": 0.48393815427,
+   "ws2028tr": 0.61575120507,
+   "ws3028tr": 0.58705173916,
+   "ws4028tr": 0.52757249171,
+   "ws4038tr": 0.52276241131,
+   "ws4024tr": 0.59707418968,
+   "ws4028tl": "High (40-80%)",
+   "ws4038tl": "High (40-80%)"
+  }
+ },
+ "P03": {
+  "baseline_aq30": {
+   "name_1": "Maharashtra",
+   "bws_raw": 0.135402928263282,
+   "bws_cat": 1,
+   "bws_label": "Low - Medium (10-20%)",
+   "gtd_raw": -4.19886,
+   "gtd_label": "Insignificant Trend",
+   "drr_raw": 3.63164249155472,
+   "drr_label": "Medium - High (0.6-0.8)",
+   "rfr_raw": 0.00434148054045,
+   "rfr_label": "Medium - High (2 in 1,000 to 6 in 1,000)",
+   "cfr_raw": 0,
+   "cfr_label": "Low (0 to 9 in 1,000,000)",
+   "sev_label": "Medium - High (0.66-1.00)",
+   "iav_label": "Low - Medium (0.25-0.50)"
+  },
+  "projection_aq21": {
+   "basinid": 6351,
+   "wsbs00tr": 0.21549508206,
+   "ws2028tr": 0.31378409029,
+   "ws3028tr": 0.32562381803,
+   "ws4028tr": 0.33642699316,
+   "ws4038tr": 0.32582121904,
+   "ws4024tr": 0.34331321703,
+   "ws4028tl": "Medium-high (20-40%)",
+   "ws4038tl": "Medium-high (20-40%)"
+  }
+ },
+ "P04": {
+  "baseline_aq30": {
+   "name_1": "Telangana",
+   "bws_raw": 0.227942731551267,
+   "bws_cat": 2,
+   "bws_label": "Medium - High (20-40%)",
+   "gtd_raw": -1.03555,
+   "gtd_label": "Insignificant Trend",
+   "drr_raw": 3.95348686287879,
+   "drr_label": "Medium - High (0.6-0.8)",
+   "rfr_raw": 0.002946478231,
+   "rfr_label": "Low - Medium (1 in 1,000 to 2 in 1,000)",
+   "cfr_raw": 0,
+   "cfr_label": "Low (0 to 9 in 1,000,000)",
+   "sev_label": "Medium - High (0.66-1.00)",
+   "iav_label": "Low - Medium (0.25-0.50)"
+  },
+  "projection_aq21": {
+   "basinid": 6001,
+   "wsbs00tr": 0.04915580562,
+   "ws2028tr": 0.06918453449,
+   "ws3028tr": 0.07110167741,
+   "ws4028tr": 0.06973484943,
+   "ws4038tr": 0.06840341364,
+   "ws4024tr": 0.06666685347,
+   "ws4028tl": "Low (<10%)",
+   "ws4038tl": "Low (<10%)"
+  }
+ },
+ "P05": {
+  "baseline_aq30": {
+   "name_1": "Tamil Nadu",
+   "bws_raw": 0.338090767425878,
+   "bws_cat": 2,
+   "bws_label": "Medium - High (20-40%)",
+   "gtd_raw": -1.03555,
+   "gtd_label": "Insignificant Trend",
+   "drr_raw": 4.06369759784215,
+   "drr_label": "High (0.8-1.0)",
+   "rfr_raw": 0.00912189957781,
+   "rfr_label": "High (6 in 1,000 to 1 in 100)",
+   "cfr_raw": 6.30159548828e-06,
+   "cfr_label": "Low (0 to 9 in 1,000,000)",
+   "sev_label": "Low - Medium (0.33-0.66)",
+   "iav_label": "Low - Medium (0.25-0.50)"
+  },
+  "projection_aq21": {
+   "basinid": 5764,
+   "wsbs00tr": 0.66114690442,
+   "ws2028tr": 0.72808719469,
+   "ws3028tr": 0.71346875669,
+   "ws4028tr": 0.67267195027,
+   "ws4038tr": 0.66776677894,
+   "ws4024tr": 0.70802856384,
+   "ws4028tl": "High (40-80%)",
+   "ws4038tl": "High (40-80%)"
+  }
+ },
+ "P06": {
+  "baseline_aq30": {
+   "name_1": "Chhattisgarh",
+   "bws_raw": 0.542587057625849,
+   "bws_cat": 3,
+   "bws_label": "High (40-80%)",
+   "gtd_raw": -1.6307,
+   "gtd_label": "Insignificant Trend",
+   "drr_raw": 2.9722857959912,
+   "drr_label": "Medium (0.4-0.6)",
+   "rfr_raw": 0.00219544228777,
+   "rfr_label": "Low - Medium (1 in 1,000 to 2 in 1,000)",
+   "cfr_raw": 0,
+   "cfr_label": "Low (0 to 9 in 1,000,000)",
+   "sev_label": "Medium - High (0.66-1.00)",
+   "iav_label": "Low (<0.25)"
+  },
+  "projection_aq21": {
+   "basinid": 6644,
+   "wsbs00tr": 0.37550910238,
+   "ws2028tr": 0.40243163885,
+   "ws3028tr": 0.40096732858,
+   "ws4028tr": 0.40058783819,
+   "ws4038tr": 0.39837900844,
+   "ws4024tr": 0.40655794767,
+   "ws4028tl": "High (40-80%)",
+   "ws4038tl": "Medium-high (20-40%)"
+  }
+ },
+ "P07": {
+  "baseline_aq30": {
+   "name_1": "Gujarat",
+   "bws_raw": 1.27844398468256,
+   "bws_cat": 4,
+   "bws_label": "Extremely High (>80%)",
+   "gtd_raw": 0.33214,
+   "gtd_label": "Insignificant Trend",
+   "drr_raw": -9999,
+   "drr_label": "-9999",
+   "rfr_raw": 0.00248920542231,
+   "rfr_label": "Low - Medium (1 in 1,000 to 2 in 1,000)",
+   "cfr_raw": 0.00171183597967,
+   "cfr_label": "High (3 in 10,000 to 2 in 1,000)",
+   "sev_label": "High (1.00-1.33)",
+   "iav_label": "High (0.75-1.00)"
+  },
+  "projection_aq21": {
+   "basinid": 4790,
+   "wsbs00tr": 0.7694673762,
+   "ws2028tr": 0.94231631798,
+   "ws3028tr": 0.96897569734,
+   "ws4028tr": 0.90686153128,
+   "ws4038tr": 0.90893296542,
+   "ws4024tr": 0.93235610313,
+   "ws4028tl": "Extremely high (>80%)",
+   "ws4038tl": "Extremely high (>80%)"
+  }
+ },
+ "P08": {
+  "baseline_aq30": {
+   "name_1": "Odisha",
+   "bws_raw": 0.0608691527376682,
+   "bws_cat": 0,
+   "bws_label": "Low (<10%)",
+   "gtd_raw": 3.02592,
+   "gtd_label": "Medium - High (2-4 cm/y)",
+   "drr_raw": 3.4209870828035,
+   "drr_label": "Medium - High (0.6-0.8)",
+   "rfr_raw": 0.00801868640157,
+   "rfr_label": "High (6 in 1,000 to 1 in 100)",
+   "cfr_raw": 0.000294184478683,
+   "cfr_label": "Medium - High (7 in 100,000 to 3 in 10,000)",
+   "sev_label": "Medium - High (0.66-1.00)",
+   "iav_label": "Low (<0.25)"
+  },
+  "projection_aq21": {
+   "basinid": 5761,
+   "wsbs00tr": 0.05745545787,
+   "ws2028tr": 0.05741675225,
+   "ws3028tr": 0.05890358084,
+   "ws4028tr": 0.05937391348,
+   "ws4038tr": 0.05832694665,
+   "ws4024tr": 0.05951683644,
+   "ws4028tl": "Low (<10%)",
+   "ws4038tl": "Low (<10%)"
+  }
+ },
+ "P09": {
+  "baseline_aq30": {
+   "name_1": "West Bengal",
+   "bws_raw": 0.225115468435062,
+   "bws_cat": 2,
+   "bws_label": "Medium - High (20-40%)",
+   "gtd_raw": 3.02592,
+   "gtd_label": "Medium - High (2-4 cm/y)",
+   "drr_raw": 3.81195652047035,
+   "drr_label": "Medium - High (0.6-0.8)",
+   "rfr_raw": 0.00906022884492,
+   "rfr_label": "High (6 in 1,000 to 1 in 100)",
+   "cfr_raw": 2.44562161617e-05,
+   "cfr_label": "Low - Medium (9 in 1,000,000 to 7 in 100,000)",
+   "sev_label": "Medium - High (0.66-1.00)",
+   "iav_label": "Low - Medium (0.25-0.50)"
+  },
+  "projection_aq21": {
+   "basinid": 5805,
+   "wsbs00tr": 0.16470908781,
+   "ws2028tr": 0.20046860133,
+   "ws3028tr": 0.22264382057,
+   "ws4028tr": 0.24227347912,
+   "ws4038tr": 0.22370254516,
+   "ws4024tr": 0.24381511354,
+   "ws4028tl": "Medium-high (20-40%)",
+   "ws4038tl": "Medium-high (20-40%)"
+  }
+ }
+}
