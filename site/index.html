@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<link rel="stylesheet" href="dashboard/styles.css?v=202612041930">
+<link rel="stylesheet" href="dashboard/styles.css?v=202612041900">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -61,7 +61,7 @@
       <div class="kpis" id="kpis" aria-label="Headline figures"></div>
       <div class="ov-grid">
         <article class="card dist orange">
-          <div class="card-head"><span class="live"><i></i>Where the risk comes from</span><span class="tag est">Estimate</span></div>
+          <div class="card-head"><span class="live"><i></i>Where the risk comes from</span></div>
           <div class="dist-top">
             <div>
               <div class="dim-txt" id="dist-label">Revenue at risk per year, 2040</div>
@@ -73,7 +73,7 @@
           <div class="hist" id="hist" role="img"></div>
         </article>
         <article class="card top">
-          <div class="card-head"><div class="h-tag"><h2>Top risk plants</h2><span class="tag est sm">Estimate</span></div><a href="#physical" class="link">See on the map</a></div>
+          <div class="card-head"><div><h2>Top risk plants</h2></div><a href="#physical" class="link">See on the map</a></div>
           <table class="toptable" id="toptable"><thead><tr><th scope="col">Plant</th><th scope="col"><span class="th-info">Level<span data-info="levels"></span></span></th><th scope="col" class="r">₹ Cr / yr</th></tr></thead><tbody></tbody></table>
         </article>
       </div>
@@ -183,7 +183,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="model.js?v=202612041930"></script>
-<script src="dashboard/app.js?v=202612041930"></script>
+<script src="model.js?v=202612041900"></script>
+<script src="dashboard/app.js?v=202612041900"></script>
 </body>
 </html>
