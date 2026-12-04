@@ -3,6 +3,7 @@
 A prototype that answers one board question for Nimbus Cement's Head of Sustainability: *what is our business exposure to climate events today and by 2040?* v1 prices **physical risk** at the 9 plants as rupees of revenue at risk a year, with every number traced to a source or a stated assumption.
 
 - **Live prototype:** https://nimbus-climate-exposure.vercel.app
+- **Code:** https://github.com/neorain-99/nimbus-climate-exposure
 - **Build ticket:** https://nimbus-climate-exposure.vercel.app/ticket (source: `deliverables/ticket.md`)
 - **Process note:** https://nimbus-climate-exposure.vercel.app/note (source: `deliverables/process-note.md`)
 

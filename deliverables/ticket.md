@@ -1,6 +1,6 @@
 # TICKET · Build v1: Physical climate exposure for Nimbus Cement
 
-**Prototype** {{PROTOTYPE_URL}}. `/model.js` there holds every formula, the hazard level rules and the `ASSUMPTIONS` defaults; `/data/hazards.json` is the expected pipeline output. **Input:** `nimbus_cement_plants.csv`: `plant_type`, `revenue_fy2025_26_inr_cr`, `asset_value_inr_cr` (gross block), `water_source`, coordinates. Clinker supply is only in `notes` (P01 feeds P07; P06 feeds P08, P09): add a `clinker_from` column.
+**Prototype** {{PROTOTYPE_URL}} · **Repo** {{REPO_URL}}. `/model.js` there holds every formula, the hazard level rules and the `ASSUMPTIONS` defaults; `/data/hazards.json` is the expected pipeline output. **Input:** `nimbus_cement_plants.csv`: `plant_type`, `revenue_fy2025_26_inr_cr`, `asset_value_inr_cr` (gross block), `water_source`, coordinates. Clinker supply is only in `notes` (P01 feeds P07; P06 feeds P08, P09): add a `clinker_from` column.
 
 **Goal.** Meera Iyer (Head of Sustainability) must answer the board, auditor and investors: *“What is our business exposure to climate events today and by 2040?”* v1 gives the answer for **physical risk** at the 9 plants as **₹ revenue at risk per year** and **₹ expected asset damage per year**. **Out of scope:** transition risk (the next ticket), several scenarios, year-by-year paths, logins and plant-file uploads.
 
